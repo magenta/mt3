@@ -107,9 +107,9 @@ def encode_and_index_events(
     state_event_indices: Corresponding state event index for every audio frame.
   """
   indices = np.argsort(event_times, kind='stable')
-  event_steps = [round(event_times[i] * codec.steps_per_second)
+  event_steps = [round(event_times[i] * codec.steps_per_second)  # pyrefly: ignore[bad-index]
                  for i in indices]
-  event_values = [event_values[i] for i in indices]
+  event_values = [event_values[i] for i in indices]  # pyrefly: ignore[bad-index]
 
   events = []
   state_events = []
